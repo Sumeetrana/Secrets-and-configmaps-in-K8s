@@ -17,14 +17,23 @@ spec:
           image: sumeetsinh/todo-app-secrets-configmap:1
           ports:
             - containerPort: 3000
-          env:
-            - name: PORT
-              valueFrom:
-                configMapKeyRef:
-                  name: backend-config
-                  key: port
-            - name: DATABASE_URL
-              valueFrom:
-                secretKeyRef:
-                  name: backend-secret
-                  key: database_url
+          # env:
+          # - name: PORT
+          #   valueFrom:
+          #     configMapKeyRef:
+          #       name: backend-config
+          #       key: port
+          # - name: DATABASE_URL
+          #   valueFrom:
+          #     secretKeyRef:
+          #       name: backend-secret
+          #       key: database_url
+          
+          volumeMounts:
+            - name: env-file
+              readOnly: true
+              mountPath: "/app/secret" # this will mount .env file in the /app/secret path in the container
+      volumes:
+        - name: env-file
+          secret:
+            secretName: backend-secret
