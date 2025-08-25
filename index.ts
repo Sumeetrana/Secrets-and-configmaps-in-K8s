@@ -1,3 +1,7 @@
+require("dotenv").config({
+  file: "./secret/.env", // We are storing .env file in this path, as defined in the deployment.yml file
+});
+
 import express from "express";
 
 const app = express();
